@@ -5,9 +5,9 @@
  * 存的是原始分片文本，key 就是路径，方便和远程一一对应。
  */
 
-const DB_NAME = 'lottery-log';
+const DB_NAME = "lottery-log";
 const DB_VER = 1;
-const STORE = 'shards';
+const STORE = "shards";
 
 function open() {
   return new Promise((resolve, reject) => {
@@ -34,7 +34,8 @@ async function tx(mode, fn) {
         reject(e);
         return;
       }
-      t.oncomplete = () => resolve(out instanceof IDBRequest ? out.result : out);
+      t.oncomplete = () =>
+        resolve(out instanceof IDBRequest ? out.result : out);
       t.onerror = () => reject(t.error);
       t.onabort = () => reject(t.error);
     });
@@ -43,9 +44,9 @@ async function tx(mode, fn) {
   }
 }
 
-const get = (key) => tx('readonly', (s) => s.get(key));
-const put = (key, val) => tx('readwrite', (s) => s.put(val, key));
-const del = (key) => tx('readwrite', (s) => s.delete(key));
+const get = (key) => tx("readonly", (s) => s.get(key));
+const put = (key, val) => tx("readwrite", (s) => s.put(val, key));
+const del = (key) => tx("readwrite", (s) => s.delete(key));
 
 /** @returns {import('./contract.js').TicketStore & { pendingWrites: () => Promise<string[]> }} */
 export function idbStore() {
@@ -66,7 +67,7 @@ export function idbStore() {
       await put(`draws/${date}.json`, text);
     },
     async listTicketDates() {
-      const keys = await tx('readonly', (s) => s.getAllKeys());
+      const keys = await tx("readonly", (s) => s.getAllKeys());
       return (keys ?? [])
         .map((k) => /^tickets\/(\d{4}-\d{2}-\d{2})\.json$/.exec(k)?.[1])
         .filter(Boolean)
@@ -74,14 +75,14 @@ export function idbStore() {
         .reverse();
     },
     async clear() {
-      await tx('readwrite', (s) => s.clear());
+      await tx("readwrite", (s) => s.clear());
     },
   };
 }
 
 /** 单独的队列，记下还没推上去的路径 */
 export function outbox() {
-  const KEY = 'outbox';
+  const KEY = "outbox";
   return {
     async add(path) {
       const list = (await get(KEY)) ?? [];
@@ -89,7 +90,10 @@ export function outbox() {
     },
     async remove(path) {
       const list = (await get(KEY)) ?? [];
-      await put(KEY, list.filter((p) => p !== path));
+      await put(
+        KEY,
+        list.filter((p) => p !== path),
+      );
     },
     async all() {
       return (await get(KEY)) ?? [];

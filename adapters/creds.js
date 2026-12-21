@@ -4,16 +4,17 @@
  * 换来换去的人（比如换手机、吊销重发）走 set/clear。
  */
 
-const DB_NAME = 'lottery-log';
-const STORE = 'meta';
-const KEYS = { token: 'gh_token', owner: 'gh_owner', repo: 'gh_repo' };
+const DB_NAME = "lottery-log";
+const STORE = "meta";
+const KEYS = { token: "gh_token", owner: "gh_owner", repo: "gh_repo" };
 
 function open() {
   return new Promise((resolve, reject) => {
     const req = indexedDB.open(DB_NAME, 1);
     req.onupgradeneeded = () => {
       const db = req.result;
-      if (!db.objectStoreNames.contains('shards')) db.createObjectStore('shards');
+      if (!db.objectStoreNames.contains("shards"))
+        db.createObjectStore("shards");
       if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
     };
     req.onsuccess = () => resolve(req.result);
@@ -25,7 +26,7 @@ async function get(key) {
   const db = await open();
   try {
     return await new Promise((resolve, reject) => {
-      const t = db.transaction(STORE, 'readonly');
+      const t = db.transaction(STORE, "readonly");
       const r = t.objectStore(STORE).get(key);
       r.onsuccess = () => resolve(r.result);
       r.onerror = () => reject(r.error);
@@ -39,7 +40,7 @@ async function set(key, value) {
   const db = await open();
   try {
     await new Promise((resolve, reject) => {
-      const t = db.transaction(STORE, 'readwrite');
+      const t = db.transaction(STORE, "readwrite");
       t.objectStore(STORE).put(value, key);
       t.oncomplete = resolve;
       t.onerror = () => reject(t.error);
@@ -65,9 +66,9 @@ export const creds = {
 
   /** 一键清除，换机或吊销后调用 */
   async clear() {
-    await set(KEYS.token, '');
-    await set(KEYS.owner, '');
-    await set(KEYS.repo, '');
+    await set(KEYS.token, "");
+    await set(KEYS.owner, "");
+    await set(KEYS.repo, "");
   },
 
   async has() {

@@ -5,9 +5,9 @@
  * 合并以 id 为准，同 id 后写覆盖，不同 id 并存。
  */
 
-import * as codec from '../core/codec.js';
-import { evaluate, summarize, costOf } from '../core/verdict.js';
-import { ConflictError } from '../adapters/store/github.js';
+import * as codec from "../core/codec.js";
+import { evaluate, summarize, costOf } from "../core/verdict.js";
+import { ConflictError } from "../adapters/store/github.js";
 
 const MAX_PUSH_TRIES = 3;
 
@@ -32,20 +32,25 @@ export function repository({ local, remote, queue }) {
     const remoteText = await tryRemote(() => remote.readTicketShard(date));
     // 远端可能带着别处的改动，按 id 并集、removed 优先，本地同 id 覆盖
     if (!remoteText) return codec.parseShard(localText).items;
-    const merged = codec.mergeShards(codec.parseShard(remoteText), codec.parseShard(localText));
+    const merged = codec.mergeShards(
+      codec.parseShard(remoteText),
+      codec.parseShard(localText),
+    );
     return merged.items;
   }
 
   /** 赛程只由 Actions 写，本地只是缓存 */
   async function loadMatches(date) {
     const text =
-      (await tryRemote(() => remote.readMatchShard(date))) ?? (await local.readMatchShard(date));
+      (await tryRemote(() => remote.readMatchShard(date))) ??
+      (await local.readMatchShard(date));
     return codec.parseShard(text).items;
   }
 
   async function loadDraw(date) {
     const text =
-      (await tryRemote(() => remote.readDrawShard(date))) ?? (await local.readDrawShard(date));
+      (await tryRemote(() => remote.readDrawShard(date))) ??
+      (await local.readDrawShard(date));
     return codec.parseShard(text).items;
   }
 
@@ -56,13 +61,16 @@ export function repository({ local, remote, queue }) {
    */
   async function addTicket(ticket, { offline = false } = {}) {
     const errs = codec.validateTicket(ticket);
-    if (errs.length) throw new Error(errs.join('；'));
+    if (errs.length) throw new Error(errs.join("；"));
 
     const next = codec.normalizeTicket(ticket);
     // 只合本地：远程由 push 里的合并处理，避免一次没网就写不进去
     const shard = codec.parseShard(await local.readTicketShard(next.date));
     const merged = codec.mergeShards(shard, { items: [next] });
-    await local.writeTicketShard(next.date, codec.writeTickets(next.date, merged.items, merged.removed));
+    await local.writeTicketShard(
+      next.date,
+      codec.writeTickets(next.date, merged.items, merged.removed),
+    );
 
     return push(next.date, next, { offline });
   }
@@ -72,7 +80,10 @@ export function repository({ local, remote, queue }) {
     const shard = codec.parseShard(await local.readTicketShard(date));
     const remaining = shard.items.filter((t) => t.id !== id);
     const removed = [...new Set([...shard.removed, id])];
-    await local.writeTicketShard(date, codec.writeTickets(date, remaining, removed));
+    await local.writeTicketShard(
+      date,
+      codec.writeTickets(date, remaining, removed),
+    );
     return push(date, { removed: id }, { offline: false });
   }
 
@@ -85,7 +96,7 @@ export function repository({ local, remote, queue }) {
   async function push(date, _marker, { offline } = { offline: false }) {
     if (offline) {
       await queue?.add(`tickets/${date}.json`);
-      return { pushed: false, reason: '离线' };
+      return { pushed: false, reason: "离线" };
     }
 
     for (let attempt = 1; attempt <= MAX_PUSH_TRIES; attempt++) {
@@ -94,7 +105,10 @@ export function repository({ local, remote, queue }) {
         if (!localText) throw new Error(`本地没有 ${date} 的票单分片`);
 
         const remoteText = await remote.readTicketShard(date);
-        const merged = codec.mergeShards(codec.parseShard(remoteText), codec.parseShard(localText));
+        const merged = codec.mergeShards(
+          codec.parseShard(remoteText),
+          codec.parseShard(localText),
+        );
         const out = codec.writeTickets(date, merged.items, merged.removed);
 
         await remote.writeTicketShard(date, out);
@@ -109,7 +123,7 @@ export function repository({ local, remote, queue }) {
         }
       }
     }
-    return { pushed: false, reason: '超出重试次数' };
+    return { pushed: false, reason: "超出重试次数" };
   }
 
   /**
@@ -121,7 +135,10 @@ export function repository({ local, remote, queue }) {
     const rows = [];
 
     for (const date of dates) {
-      const [tickets, draws] = await Promise.all([loadTickets(date), loadDraw(date)]);
+      const [tickets, draws] = await Promise.all([
+        loadTickets(date),
+        loadDraw(date),
+      ]);
       // 购买日通常当天或次日开奖，两天内的开奖都拿来对
       const byGame = new Map(draws.map((d) => [d.game, d]));
       const nextDraws = await loadDraw(addDays(date, 1));
@@ -144,7 +161,15 @@ export function repository({ local, remote, queue }) {
     return { ...s, spent, net: s.payout - spent };
   }
 
-  return { addTicket, removeTicket, timeline, stats, push, loadDraw, loadMatches };
+  return {
+    addTicket,
+    removeTicket,
+    timeline,
+    stats,
+    push,
+    loadDraw,
+    loadMatches,
+  };
 }
 
 export const addDays = (date, n) => {

@@ -28,14 +28,14 @@
 /** 检查一个对象像不像 TicketStore */
 export function assertStore(store) {
   for (const m of [
-    'readTicketShard',
-    'writeTicketShard',
-    'readDrawShard',
-    'writeDrawShard',
-    'readMatchShard',
-    'listTicketDates',
+    "readTicketShard",
+    "writeTicketShard",
+    "readDrawShard",
+    "writeDrawShard",
+    "readMatchShard",
+    "listTicketDates",
   ]) {
-    if (typeof store?.[m] !== 'function') throw new Error(`存储缺少方法 ${m}`);
+    if (typeof store?.[m] !== "function") throw new Error(`存储缺少方法 ${m}`);
   }
   return store;
 }

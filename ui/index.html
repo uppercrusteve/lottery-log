@@ -2,10 +2,16 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
     <meta name="theme-color" content="#0a0d14" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
     <title>彩票记录</title>
     <link rel="stylesheet" href="/style.css" />
   </head>
@@ -19,7 +25,12 @@
     <header class="topbar glass">
       <div class="topbar-row">
         <h1>彩票记录</h1>
-        <button id="btn-settings" class="icon-btn" type="button" aria-label="设置">
+        <button
+          id="btn-settings"
+          class="icon-btn"
+          type="button"
+          aria-label="设置"
+        >
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
             <path
               fill="none"
@@ -42,10 +53,23 @@
     <main>
       <section class="card glass" id="entry">
         <div class="segmented" role="tablist" aria-label="彩种">
-          <button class="seg is-on" data-game="ssq" role="tab" aria-selected="true">双色球</button>
-          <button class="seg" data-game="dlt" role="tab" aria-selected="false">大乐透</button>
-          <button class="seg" data-game="jcf" role="tab" aria-selected="false">足球</button>
-          <button class="seg" data-game="jcb" role="tab" aria-selected="false">篮球</button>
+          <button
+            class="seg is-on"
+            data-game="ssq"
+            role="tab"
+            aria-selected="true"
+          >
+            双色球
+          </button>
+          <button class="seg" data-game="dlt" role="tab" aria-selected="false">
+            大乐透
+          </button>
+          <button class="seg" data-game="jcf" role="tab" aria-selected="false">
+            足球
+          </button>
+          <button class="seg" data-game="jcb" role="tab" aria-selected="false">
+            篮球
+          </button>
         </div>
 
         <label class="field">
@@ -59,7 +83,12 @@
               <span class="label" id="red-label">红球 <em>选 6</em></span>
               <span class="counter" id="red-count">0 / 6</span>
             </div>
-            <div class="grid" id="red-grid" role="group" aria-labelledby="red-label"></div>
+            <div
+              class="grid"
+              id="red-grid"
+              role="group"
+              aria-labelledby="red-label"
+            ></div>
           </div>
 
           <div class="pick">
@@ -67,13 +96,20 @@
               <span class="label" id="blue-label">蓝球 <em>选 1</em></span>
               <span class="counter" id="blue-count">0 / 1</span>
             </div>
-            <div class="grid" id="blue-grid" role="group" aria-labelledby="blue-label"></div>
+            <div
+              class="grid"
+              id="blue-grid"
+              role="group"
+              aria-labelledby="blue-label"
+            ></div>
           </div>
         </div>
 
         <div class="only-parlay" hidden>
           <div class="jc-bar">
-            <button id="btn-pick-match" class="ghost" type="button">选比赛</button>
+            <button id="btn-pick-match" class="ghost" type="button">
+              选比赛
+            </button>
             <span class="muted" id="jc-count">0 场</span>
           </div>
           <div id="jc-legs" class="jc-legs"></div>
@@ -85,7 +121,14 @@
             </label>
             <label class="field">
               <span class="label">倍数</span>
-              <input id="jc-multiple" type="number" inputmode="numeric" min="1" step="1" value="1" />
+              <input
+                id="jc-multiple"
+                type="number"
+                inputmode="numeric"
+                min="1"
+                step="1"
+                value="1"
+              />
             </label>
           </div>
           <p class="hint" id="jc-sum"></p>
@@ -94,21 +137,46 @@
         <div class="row2">
           <label class="field">
             <span class="label">金额（元）</span>
-            <input id="in-stake" type="number" inputmode="decimal" min="2" step="1" value="2" />
+            <input
+              id="in-stake"
+              type="number"
+              inputmode="decimal"
+              min="2"
+              step="1"
+              value="2"
+            />
           </label>
           <label class="field only-number">
             <span class="label">倍数</span>
-            <input id="in-multiple" type="number" inputmode="numeric" min="1" step="1" value="1" />
+            <input
+              id="in-multiple"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              step="1"
+              value="1"
+            />
           </label>
           <label class="field only-dlt" hidden>
             <span class="label">追加</span>
-            <button id="btn-added" class="toggle" type="button" aria-pressed="false">关</button>
+            <button
+              id="btn-added"
+              class="toggle"
+              type="button"
+              aria-pressed="false"
+            >
+              关
+            </button>
           </label>
         </div>
 
         <div class="quick">
-          <button id="btn-random" class="ghost only-number" type="button">机选</button>
-          <button id="btn-repeat" class="ghost only-number" type="button">照上次</button>
+          <button id="btn-random" class="ghost only-number" type="button">
+            机选
+          </button>
+          <button id="btn-repeat" class="ghost only-number" type="button">
+            照上次
+          </button>
           <button id="btn-save" class="primary" type="button">记一笔</button>
         </div>
         <p class="hint" id="entry-hint"></p>
@@ -126,7 +194,9 @@
     <aside class="sheet glass" id="match-sheet" hidden aria-label="选比赛">
       <div class="sheet-handle" aria-hidden="true"></div>
       <h2>选比赛</h2>
-      <p class="muted small" id="match-hint">赛程由 Actions 每天抓，读的是数据仓里的备份。</p>
+      <p class="muted small" id="match-hint">
+        赛程由 Actions 每天抓，读的是数据仓里的备份。
+      </p>
       <div id="match-list" class="match-list"></div>
       <div class="quick">
         <button id="btn-match-close" class="ghost" type="button">关</button>
@@ -140,7 +210,12 @@
       </p>
       <label class="field">
         <span class="label">GitHub 账号</span>
-        <input id="in-owner" type="text" autocomplete="username" placeholder="uppercrusteve" />
+        <input
+          id="in-owner"
+          type="text"
+          autocomplete="username"
+          placeholder="uppercrusteve"
+        />
       </label>
       <label class="field">
         <span class="label">数据仓</span>
@@ -148,10 +223,17 @@
       </label>
       <label class="field">
         <span class="label">Fine-grained PAT</span>
-        <input id="in-token" type="password" autocomplete="off" placeholder="github_pat_…" />
+        <input
+          id="in-token"
+          type="password"
+          autocomplete="off"
+          placeholder="github_pat_…"
+        />
       </label>
       <div class="quick">
-        <button id="btn-connect" class="primary" type="button">保存并校验</button>
+        <button id="btn-connect" class="primary" type="button">
+          保存并校验
+        </button>
         <button id="btn-clear" class="ghost" type="button">清除凭据</button>
       </div>
       <p class="hint" id="settings-hint"></p>

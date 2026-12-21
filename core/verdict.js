@@ -6,11 +6,11 @@
  * 拿不到就返回 amount: null 并标 reason，绝不猜。
  */
 
-import * as ssq from './rules/ssq.js';
-import * as dlt from './rules/dlt.js';
-import { settleLeg } from './rules/jc.js';
-import { parlayAmount } from './rules/pass.js';
-import { DLT_POOL_HIGH, ADD_PRICE, kindOf } from './models.js';
+import * as ssq from "./rules/ssq.js";
+import * as dlt from "./rules/dlt.js";
+import { settleLeg } from "./rules/jc.js";
+import { parlayAmount } from "./rules/pass.js";
+import { DLT_POOL_HIGH, ADD_PRICE, kindOf } from "./models.js";
 
 const RULES = { ssq, dlt };
 
@@ -20,15 +20,23 @@ const RULES = { ssq, dlt };
  * @returns {import('./models.js').Verdict}
  */
 export function evaluate(ticket, draw) {
-  if (kindOf(ticket) === 'parlay') return evaluateParlay(ticket, draw?.results);
+  if (kindOf(ticket) === "parlay") return evaluateParlay(ticket, draw?.results);
 
   const base = { level: 0, amount: 0, redHit: 0, blueHit: 0, pending: false };
 
-  if (!draw || draw.status !== 'ok') {
-    return { ...base, pending: true, reason: draw?.status === 'pending' ? '开奖未落地' : '缺开奖记录' };
+  if (!draw || draw.status !== "ok") {
+    return {
+      ...base,
+      pending: true,
+      reason: draw?.status === "pending" ? "开奖未落地" : "缺开奖记录",
+    };
   }
   if (draw.game !== ticket.game) {
-    return { ...base, pending: true, reason: `彩种不符：票 ${ticket.game} / 开奖 ${draw.game}` };
+    return {
+      ...base,
+      pending: true,
+      reason: `彩种不符：票 ${ticket.game} / 开奖 ${draw.game}`,
+    };
   }
 
   const rule = RULES[ticket.game];
@@ -51,7 +59,7 @@ export function evaluate(ticket, draw) {
     blueHit,
     pending: false,
     amount: amount == null ? null : round2(amount * multiple),
-    ...(amount == null ? { reason: '浮动奖，缺当期金额' } : {}),
+    ...(amount == null ? { reason: "浮动奖，缺当期金额" } : {}),
   };
 }
 
@@ -69,7 +77,7 @@ export function evaluateParlay(ticket, results) {
   const legs = ticket.legs ?? [];
   const base = { level: 0, amount: 0, bets: 0, pending: false, legs: [] };
 
-  if (!legs.length) return { ...base, pending: true, reason: '票面没有场次' };
+  if (!legs.length) return { ...base, pending: true, reason: "票面没有场次" };
 
   const table = results ?? {};
   const settled = legs.map((leg) => settleLeg(leg, table[leg.matchId]));
@@ -80,14 +88,26 @@ export function evaluateParlay(ticket, results) {
     hit: settled[i],
   }));
 
-  if (settled.some((s) => s === 'pending')) {
-    return { ...base, pending: true, reason: '有场次未结算', legs: marks };
+  if (settled.some((s) => s === "pending")) {
+    return { ...base, pending: true, reason: "有场次未结算", legs: marks };
   }
 
-  const hits = settled.map((s) => s === 'hit');
-  const { hits: bets, amount } = parlayAmount(legs, hits, ticket.passType, ticket.multiple ?? 1);
+  const hits = settled.map((s) => s === "hit");
+  const { hits: bets, amount } = parlayAmount(
+    legs,
+    hits,
+    ticket.passType,
+    ticket.multiple ?? 1,
+  );
 
-  return { ...base, level: bets > 0 ? 1 : 0, bets, amount, pending: false, legs: marks };
+  return {
+    ...base,
+    level: bets > 0 ? 1 : 0,
+    bets,
+    amount,
+    pending: false,
+    legs: marks,
+  };
 }
 
 /**
@@ -95,19 +115,22 @@ export function evaluateParlay(ticket, results) {
  * @returns {number | null} null 表示金额未知
  */
 function computeAmount(ticket, draw, level) {
-  if (ticket.game === 'ssq') {
+  if (ticket.game === "ssq") {
     if (level >= 3) return ssq.FIXED_PRIZE[level] ?? null;
     return draw.prizeTable?.[level] ?? null;
   }
 
-  if (ticket.game === 'dlt') {
+  if (ticket.game === "dlt") {
     if (level <= 2) {
       const basic = draw.prizeTable?.[level];
       if (basic == null) return null;
       // 追加只加浮动奖，80%
       return ticket.added ? basic * (1 + dlt.ADDED_RATE) : basic;
     }
-    const table = (draw.pool ?? 0) >= DLT_POOL_HIGH ? dlt.FIXED_PRIZE_HIGH : dlt.FIXED_PRIZE_LOW;
+    const table =
+      (draw.pool ?? 0) >= DLT_POOL_HIGH
+        ? dlt.FIXED_PRIZE_HIGH
+        : dlt.FIXED_PRIZE_LOW;
     return table[level] ?? null;
   }
 
@@ -127,8 +150,10 @@ export function countHit(mine = [], drawn = []) {
 /** 一张票的成本：数字彩按单注价×倍数，竞彩 stake 就是整票面额 */
 export function costOf(ticket) {
   const multiple = ticket.multiple ?? 1;
-  if (ticket.kind === 'parlay') return ticket.stake || 0;
-  return (ticket.stake || 2) * multiple + (ticket.added ? ADD_PRICE * multiple : 0);
+  if (ticket.kind === "parlay") return ticket.stake || 0;
+  return (
+    (ticket.stake || 2) * multiple + (ticket.added ? ADD_PRICE * multiple : 0)
+  );
 }
 
 /**

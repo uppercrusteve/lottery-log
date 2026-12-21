@@ -11,9 +11,9 @@
 /** 双色球：红 6/33 + 蓝 1/16；大乐透：前 5/35 + 后 2/12；jcf/jcb 为竞彩，走 legs 不走球 */
 export const GAMES = {
   ssq: {
-    id: 'ssq',
-    kind: 'number',
-    name: '双色球',
+    id: "ssq",
+    kind: "number",
+    name: "双色球",
     redCount: 6,
     redMax: 33,
     blueCount: 1,
@@ -21,9 +21,9 @@ export const GAMES = {
     drawDays: [2, 4, 0], // 周二、四、日
   },
   dlt: {
-    id: 'dlt',
-    kind: 'number',
-    name: '大乐透',
+    id: "dlt",
+    kind: "number",
+    name: "大乐透",
     frontCount: 5,
     frontMax: 35,
     backCount: 2,
@@ -31,15 +31,15 @@ export const GAMES = {
     drawDays: [1, 3, 6], // 周一、三、六
   },
   jcf: {
-    id: 'jcf',
-    kind: 'parlay',
-    name: '竞彩足球',
+    id: "jcf",
+    kind: "parlay",
+    name: "竞彩足球",
     drawDays: [0, 1, 2, 3, 4, 5, 6],
   },
   jcb: {
-    id: 'jcb',
-    kind: 'parlay',
-    name: '竞彩篮球',
+    id: "jcb",
+    kind: "parlay",
+    name: "竞彩篮球",
     drawDays: [0, 1, 2, 3, 4, 5, 6],
   },
 };
@@ -108,7 +108,8 @@ export const GAMES = {
 export const DLT_POOL_HIGH = 800000000;
 
 /** 旧数据没有 kind，有 legs 的就是竞彩 */
-export const kindOf = (ticket) => ticket.kind ?? (ticket.legs ? 'parlay' : 'number');
+export const kindOf = (ticket) =>
+  ticket.kind ?? (ticket.legs ? "parlay" : "number");
 
 /** 一注 2 元，追加 +1 元 */
 export const UNIT_PRICE = 2;
