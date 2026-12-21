@@ -1,12 +1,22 @@
 # lottery-log
 
-每天买过的彩票记一笔，开奖后自动判中没中、中几等奖、多少钱。数据存在你自己的私有 GitHub 仓库里，没有服务端，没有账号系统。
+[![ci](https://github.com/uppercrusteve/lottery-log/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/uppercrusteve/lottery-log/actions/workflows/ci.yml)
+[![pages](https://github.com/uppercrusteve/lottery-log/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/uppercrusteve/lottery-log/actions/workflows/pages.yml)
+[![license](https://img.shields.io/github/license/uppercrusteve/lottery-log)](./LICENSE)
+
+**每天买过的彩票记一笔，开奖后按官方奖级核出中没中、中几等奖、多少钱。数据只存在你自己的私有 GitHub 仓库里，没有服务端，没有账号系统。**
+
+## 立即开始
+
+| 入口 | 链接 | 说明 |
+| --- | --- | --- |
+| **在线试用（推荐）** | **[打开 GitHub Pages 版](https://uppercrusteve.github.io/lottery-log/)** | 手机或电脑浏览器直接开，可添加到主屏幕。在线版仍需你**自备一个私有 GitHub 数据仓和一个 fine-grained PAT**（只给该仓 `Contents: Read and write`）：票单写入你自己的仓，token 只留本机 IndexedDB。自动抓开奖/赛果依赖你自己的 GitHub Actions（见下文「开奖抓取怎么跑」），页面本身不经过本项目服务器，也没有预置票单或开奖数据。 |
+| **Android APK** | [下载 debug APK v0.1.0](https://github.com/uppercrusteve/lottery-log/releases/download/v0.1.0/lottery-log-debug.apk) | 未签名的 debug 包，安装时需允许未知来源；也可以按下文用 Capacitor 自己构建。不做 iOS（签名麻烦）。 |
+| **GitHub 源码** | [uppercrusteve/lottery-log](https://github.com/uppercrusteve/lottery-log) | MIT，Vite + Capacitor；本地 `npm ci && npm run dev`。欢迎 Star / 开 Issue。 |
 
 覆盖**双色球**、**大乐透**和**竞彩足球/篮球**（胜平负、让球、比分、总进球、半全场、胜负、让分、大小分、单双）。竞彩按过关方式算注数和票面，任意一场没结算就整票挂着。
 
-- Web：浏览器直接开，可装到桌面
-- Android：已提供 [debug apk](https://github.com/uppercrusteve/lottery-log/releases/latest)，也可自己构建（Capacitor 外壳）
-- 不做 iOS（签名麻烦）
+> **它只做记录和核对，不预测中奖号码，也不代购。** 在线版不会替你生成预置票单或“稳中”数据；没有开奖数据时显示待开奖，判定结果以彩票实物和官方公告为准。
 
 ## 它做什么
 
@@ -34,7 +44,7 @@
 
 ### 3. 用
 
-网页版直接开就行；手机装 apk 更顺手。
+打开[在线版](https://uppercrusteve.github.io/lottery-log/)或手机装 APK；在右上角齿轮里填数据仓的 owner、仓库名和 fine-grained PAT，点「保存并校验」。没有配凭据时界面先走本机 IndexedDB，可离线记录，但不会同步到你自己的数据仓，也无法自动获得开奖数据。自动抓开奖数据需要你自己的 GitHub Actions（见下文）。
 
 ## 本地跑
 
