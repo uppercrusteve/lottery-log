@@ -14,6 +14,10 @@
 | **Android APK** | [下载 debug APK v0.1.0](https://github.com/uppercrusteve/lottery-log/releases/download/v0.1.0/lottery-log-debug.apk) | 未签名的 debug 包，安装时需允许未知来源；也可以按下文用 Capacitor 自己构建。不做 iOS（签名麻烦）。 |
 | **GitHub 源码** | [uppercrusteve/lottery-log](https://github.com/uppercrusteve/lottery-log) | MIT，Vite + Capacitor；本地 `npm ci && npm run dev`。欢迎 Star / 开 Issue。 |
 
+![lottery-log 在线版空状态实时截图：默认录入表单与“还没有记录”引导，不含用户数据](docs/screenshots/online-empty.png)
+
+> 在线版空状态实时截图，不含用户数据：2026-12-22 用本机 Chrome 159 无头模式打开 GitHub Pages 线上地址，全新浏览器上下文、未填写凭据、无票单；完整页面（1440×1043）原样截取，无预置开奖号或演示票单。
+
 覆盖**双色球**、**大乐透**和**竞彩足球/篮球**（胜平负、让球、比分、总进球、半全场、胜负、让分、大小分、单双）。竞彩按过关方式算注数和票面，任意一场没结算就整票挂着。
 
 > **它只做记录和核对，不预测中奖号码，也不代购。** 在线版不会替你生成预置票单或“稳中”数据；没有开奖数据时显示待开奖，判定结果以彩票实物和官方公告为准。
